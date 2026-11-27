@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Food Expiry Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🥬</div>
+            <div>
+                <h2>FreshTrack</h2>
+                <small>Food Management</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ <span>Dashboard</span></a>
+            <a href="#food-items" class="nav-link">🥗 <span>Food Items</span></a>
+            <a href="#inventory" class="nav-link">📦 <span>Inventory</span></a>
+            <a href="#expiry" class="nav-link">⏰ <span>Expiry Alerts</span></a>
+            <a href="#donations" class="nav-link">❤️ <span>Donations</span></a>
+            <a href="#wastage" class="nav-link">♻️ <span>Wastage</span></a>
+            <a href="#analytics" class="nav-link">📊 <span>Analytics</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="eco-card">
+                <span>🌱</span>
+                <h3>Save Food, Save Life</h3>
+                <p>Manage food smartly and reduce wastage.</p>
+            </div>
+            <small>Smart Food Expiry System</small>
+        </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Welcome! Here's what's happening with your food inventory.</p>
+            </div>
+            <div class="top-right">
+                <span class="live-dot"></span>
+                <span>System Dashboard</span>
+            </div>
+        </header>
+
+        <section class="welcome-banner">
+            <div>
+                <p class="banner-label">FOOD INVENTORY MANAGEMENT</p>
+                <h2>Fresh Food. Better Future. 🌿</h2>
+                <p>Track your stock, monitor expiry dates and manage donations in one place.</p>
+            </div>
+            <div class="banner-art">🥦 🍎 🥕</div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Food Items</span>
+                    <span class="stat-icon green">🥗</span>
+                </div>
+                <h2 id="totalItems">0</h2>
+                <small>Registered food items</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Inventory Batches</span>
+                    <span class="stat-icon blue">📦</span>
+                </div>
+                <h2 id="totalBatches">0</h2>
+                <small>Available batches</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Expiry Alerts</span>
+                    <span class="stat-icon orange">⏰</span>
+                </div>
+                <h2 id="totalAlerts">0</h2>
+                <small>Expiry notifications</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Donations</span>
+                    <span class="stat-icon purple">❤️</span>
+                </div>
+                <h2 id="totalDonations">0</h2>
+                <small>Recorded donations</small>
+            </div>
+        </section>
+
+        <section class="charts-grid" id="analytics">
+            <div class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Inventory Overview</h3>
+                        <p>Remaining quantity by food item</p>
+                    </div>
+                    <span class="heading-icon">📊</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="inventoryChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Expiry Status</h3>
+                        <p>Overview of expiry alerts</p>
+                    </div>
+                    <span class="heading-icon">⏳</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="expiryChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel chart-panel donation-chart-panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Donation Analytics</h3>
+                    <p>Donation quantity by food item</p>
+                </div>
+                <span class="heading-icon">💚</span>
+            </div>
+            <div class="chart-container donation-chart">
+                <canvas id="donationChart"></canvas>
+            </div>
+        </section>
+
+        <section class="panel data-panel" id="food-items">
+            <div class="panel-heading">
+                <div>
+                    <h3>🥗 Food Items</h3>
+                    <p>All registered food products</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Food Name</th>
+                            <th>Category</th>
+                            <th>Unit</th>
+                        </tr>
+                    </thead>
+                    <tbody id="foodTable">
+                        <tr><td colspan="4">Loading food items...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel data-panel" id="inventory">
+            <div class="panel-heading">
+                <div>
+                    <h3>📦 Inventory Details</h3>
+                    <p>Batch and stock information</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Food Item</th>
+                            <th>Batch Number</th>
+                            <th>Quantity</th>
+                            <th>Expiry Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTable">
+                        <tr><td colspan="5">Loading inventory...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel data-panel" id="expiry">
+            <div class="panel-heading">
+                <div>
+                    <h3>⏰ Expiry Alerts</h3>
+                    <p>Food items requiring attention</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Alert ID</th>
+                            <th>Batch</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expiryTable">
+                        <tr><td colspan="4">Loading alerts...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel data-panel" id="donations">
+            <div class="panel-heading">
+                <div>
+                    <h3>❤️ Donation Details</h3>
+                    <p>Food donation records</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Donation ID</th>
+                            <th>NGO</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="donationTable">
+                        <tr><td colspan="3">Loading donations...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel data-panel" id="wastage">
+            <div class="panel-heading">
+                <div>
+                    <h3>♻️ Food Wastage Report</h3>
+                    <p>Recorded food wastage</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Record ID</th>
+                            <th>Batch ID</th>
+                            <th>Quantity Wasted</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wastageTable">
+                        <tr><td colspan="4">Loading wastage...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <p>🌱 Smart Food Expiry Management System | Built to reduce food waste</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
